@@ -1,7 +1,53 @@
 package br.edu.cs.poo.ac.seguro.daos;
 
 import br.edu.cesarschool.next.oo.persistenciaobjetos.CadastroObjetos;
+import br.edu.cs.poo.ac.seguro.entidades.Registro;
 
-public class DAOGenerico {
-	protected CadastroObjetos cadastro;
+public abstract class DAOGenerico {
+	private CadastroObjetos cadastro;
+
+	public DAOGenerico() {
+	    cadastro = new CadastroObjetos(getClasseEntidade());
+	}
+
+	public abstract Class getClasseEntidade();
+
+	public Registro buscar(String id) {
+		return (Registro)cadastro.buscar(id);
+	}
+	public boolean incluir(Registro registro) {
+		if (buscar(registro.getIdUnico()) != null) {
+			return false;
+		} else {
+			cadastro.incluir(registro, registro.getIdUnico());
+			return true;
+		}
+	}
+	public boolean alterar(Registro registro) {
+		if (buscar(registro.getIdUnico()) == null) {
+			return false;
+		} else {
+			cadastro.alterar(registro, registro.getIdUnico());
+			return true;
+		}
+	}
+	public boolean excluir(String id) {
+		if (buscar(id) == null) {
+			return false;
+		} else {
+			cadastro.excluir(id);
+			return true;
+		}
+	}
+	public Registro[] buscarTodos() {
+    	var busca = cadastro.buscarTodos();
+    	if (busca == null) {
+        return new Registro[0];
+    	}
+    	Registro[] registros = new Registro[busca.length];
+    	for (int i = 0; i < busca.length; i++) {
+       		registros[i] = (Registro) busca[i];
+    	}
+    	return registros;
+	}
 }
