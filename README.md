@@ -45,4 +45,4 @@ seguro-src/br/edu/cs/poo/ac/seguro/
 
 ## Autor
 
-Marcus Barbosa -estudante de Ciência da computação
+Marcus Barbosa - estudante de Ciência da computação
