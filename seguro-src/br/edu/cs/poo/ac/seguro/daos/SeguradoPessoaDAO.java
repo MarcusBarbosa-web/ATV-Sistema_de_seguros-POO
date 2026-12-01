@@ -5,7 +5,7 @@ import br.edu.cs.poo.ac.seguro.entidades.SeguradoPessoa;
 public class SeguradoPessoaDAO extends SeguradoDAO {
 
 	@Override
-	public Class getClasseEntidade(){
+	public Class<SeguradoPessoa> getClasseEntidade(){
 		return SeguradoPessoa.class;
 	}
 

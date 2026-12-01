@@ -3,19 +3,20 @@ package br.edu.cs.poo.ac.seguro.daos;
 import br.edu.cesarschool.next.oo.persistenciaobjetos.CadastroObjetos;
 import br.edu.cs.poo.ac.seguro.entidades.Registro;
 
-public abstract class DAOGenerico {
+public abstract class DAOGenerico<T extends Registro> {
 	private CadastroObjetos cadastro;
 
 	public DAOGenerico() {
 	    cadastro = new CadastroObjetos(getClasseEntidade());
 	}
 
-	public abstract Class getClasseEntidade();
+	public abstract Class<? extends T> getClasseEntidade();
 
-	public Registro buscar(String id) {
-		return (Registro)cadastro.buscar(id);
+	@SuppressWarnings("unchecked")
+	public T buscar(String id) {
+		return (T)cadastro.buscar(id);
 	}
-	public boolean incluir(Registro registro) {
+	public boolean incluir(T registro) {
 		if (buscar(registro.getIdUnico()) != null) {
 			return false;
 		} else {
@@ -23,7 +24,7 @@ public abstract class DAOGenerico {
 			return true;
 		}
 	}
-	public boolean alterar(Registro registro) {
+	public boolean alterar(T registro) {
 		if (buscar(registro.getIdUnico()) == null) {
 			return false;
 		} else {
